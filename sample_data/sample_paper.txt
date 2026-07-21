@@ -1,0 +1,72 @@
+Title: Adaptive Gradient Compression for Efficient Distributed Training
+
+Authors: A. Rao, B. Menon, C. Fernandes
+Venue: Workshop on Efficient ML, 2025
+
+Abstract
+Distributed training of large neural networks is often bottlenecked by
+communication overhead between workers. We propose Adaptive Gradient
+Compression (AGC), a scheme that dynamically adjusts the compression ratio
+of gradient updates based on observed gradient variance, rather than using a
+fixed compression rate throughout training. This allows AGC to compress
+aggressively when gradients are stable and back off when gradients are noisy,
+preserving convergence behaviour.
+
+1. Introduction
+As model sizes grow, the cost of synchronizing gradients across GPU workers
+increasingly dominates total training time. Prior work on gradient
+compression (Smith et al., 2021; Jones and Lee, 2020) uses static compression
+ratios that must be hand-tuned per model and often trade off accuracy for
+speed. We ask whether a compression ratio that adapts online to training
+dynamics can achieve better speed-accuracy trade-offs without manual tuning.
+
+2. Methodology
+AGC monitors the variance of gradient tensors across a sliding window of
+recent training steps. When variance is low (indicating the optimizer is in
+a stable region), AGC increases the compression ratio, sending fewer bits per
+gradient update. When variance spikes, AGC reduces compression to avoid
+degrading convergence. The controller is implemented as a lightweight
+PID-style feedback loop with negligible computational overhead.
+
+3. Experiments
+We evaluate AGC on ResNet-50 (ImageNet) and BERT-base (GLUE) using 8-GPU and
+32-GPU clusters connected via 100Gbps interconnects. We compare against
+uncompressed all-reduce, fixed-ratio Top-K compression (Smith et al., 2021),
+and a variance-agnostic adaptive baseline (Jones and Lee, 2020).
+
+4. Results
+AGC reduces communication volume by 40% on average relative to uncompressed
+training, achieving a 1.6x wall-clock speedup on the 32-GPU cluster with less
+than 0.3% accuracy degradation on both ResNet-50 and BERT-base. Compared to
+fixed-ratio Top-K compression, AGC achieves comparable compression with 0.5%
+higher final accuracy, because it avoids over-compressing during noisy
+optimization phases.
+
+5. Limitations and Future Work
+Our evaluation is limited to relatively dense architectures; we have not yet
+tested AGC on sparse mixture-of-experts models, where gradient statistics
+differ substantially. AGC is also somewhat sensitive to batch size, and very
+small batch sizes can cause the variance estimator to become noisy. Future
+work includes extending AGC to federated learning settings, where
+communication constraints are even tighter, and combining AGC with
+quantization-aware training.
+
+6. Related Work
+Gradient compression has been studied extensively. Smith et al. (2021)
+introduced fixed-ratio Top-K sparsification for distributed SGD. Jones and
+Lee (2020) proposed an adaptive baseline that adjusts compression based on
+loss curvature rather than gradient variance. Chen and Park (2019) explored
+quantization-based approaches as an alternative to sparsification. Our work
+differs by using a lightweight, variance-driven online controller that
+requires no additional hyperparameter search per model.
+
+7. Conclusion
+We presented AGC, an adaptive gradient compression method for distributed
+training that outperforms static compression baselines while requiring no
+manual tuning. We believe variance-driven adaptive compression is a promising
+direction for scaling distributed training efficiently.
+
+References
+[1] Smith, J. et al. (2021). Top-K Gradient Sparsification for Distributed SGD.
+[2] Jones, R. and Lee, S. (2020). Adaptive Compression for Federated Learning.
+[3] Chen, W. and Park, H. (2019). Quantization-Aware Distributed Training.

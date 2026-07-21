@@ -1,0 +1,64 @@
+{
+  "paper_metadata": {
+    "title": "Mock Extracted Title",
+    "authors": [
+      "A. Author",
+      "B. Author"
+    ],
+    "year": "2025",
+    "venue": "Mock Venue"
+  },
+  "research_analysis": {
+    "problem_statement": "The paper addresses [mock] an identified gap based on the provided text.",
+    "methodology": "The authors [mock] use an experimental / analytical approach described in the source text.",
+    "experiments": "Experiments [mock] were run to validate the proposed approach against baselines.",
+    "key_findings": [
+      "Finding 1 [mock]: proposed method outperforms baseline.",
+      "Finding 2 [mock]: results are consistent across settings."
+    ]
+  },
+  "executive_summary": "This paper [mock summary] presents a method to address a research problem, describes its methodology and experimental setup, and reports results showing improvement over prior baselines. The approach is evaluated across multiple settings, demonstrating consistency and practical relevance. The authors discuss implications of the findings and outline directions for future work, positioning the contribution within the broader research landscape. Overall, the work offers a clear problem framing, a reproducible approach, and measurable results that support its central claims, making it a useful reference for related research.",
+  "citations_and_references": [
+    {
+      "text": "Smith et al., 2021 [mock]",
+      "context": "Related baseline method"
+    },
+    {
+      "text": "Jones & Lee, 2020 [mock]",
+      "context": "Prior evaluation benchmark"
+    }
+  ],
+  "key_insights": {
+    "takeaways": [
+      "Key takeaway 1 [mock]",
+      "Key takeaway 2 [mock]"
+    ],
+    "practical_applications": [
+      "Application area 1 [mock]"
+    ],
+    "limitations": [
+      "Limitation noted in mock mode."
+    ]
+  },
+  "quality_control": {
+    "review_scores": {
+      "analysis": 8,
+      "citations": 8,
+      "insights": 8,
+      "summary": 8
+    },
+    "review_feedback": {
+      "analysis": "Looks reasonable given input: ORIGINAL PAPER EXCERPT:\nTitle: Adaptive Gradient Compression for Efficient Distributed Training\n\nAuthors: A. Rao, B. Menon, C. Fernandes\nVenue: Workshop on Efficient ML, 2025\n\nAbst...",
+      "citations": "Looks reasonable given input: ORIGINAL PAPER EXCERPT:\nTitle: Adaptive Gradient Compression for Efficient Distributed Training\n\nAuthors: A. Rao, B. Menon, C. Fernandes\nVenue: Workshop on Efficient ML, 2025\n\nAbst...",
+      "insights": "Looks reasonable given input: ORIGINAL PAPER EXCERPT:\nTitle: Adaptive Gradient Compression for Efficient Distributed Training\n\nAuthors: A. Rao, B. Menon, C. Fernandes\nVenue: Workshop on Efficient ML, 2025\n\nAbst...",
+      "summary": "Looks reasonable given input: ORIGINAL PAPER EXCERPT:\nTitle: Adaptive Gradient Compression for Efficient Distributed Training\n\nAuthors: A. Rao, B. Menon, C. Fernandes\nVenue: Workshop on Efficient ML, 2025\n\nAbst..."
+    },
+    "retry_counts": {
+      "analysis": 0,
+      "summary": 0,
+      "citations": 0,
+      "insights": 0
+    }
+  },
+  "errors": []
+}

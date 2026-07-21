@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+output_brief.json
+output_brief.md
+*.pdf.tmp
+.streamlit/
+
+.env
